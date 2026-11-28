@@ -6,7 +6,7 @@
 <title>Mug N Melt</title>
 <meta name="description" content="Homemade hot chocolate squares with marshmallows inside. $6. Made in Stony Plain by Jaxson and Thorin.">
 <meta property="og:title" content="Mug N Melt · Hot chocolate squares">
-<meta property="og:description" content="Drop one in hot milk, stir, done. $6 at the Stony Plain Farmers' Market and MCHS.">
+<meta property="og:description" content="Drop one in hot milk, stir, done. $6, handmade in Stony Plain.">
 <meta property="og:image" content="img/squares.jpg">
 <meta name="theme-color" content="#2A140C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,6 +120,7 @@ footer b{color:var(--mallow)}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:8px;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom,0px));background:var(--cocoa);border-top:2px solid var(--line)}
 .bar .btn{flex:1;min-height:52px;font-size:17px}
 .bar .ghost{color:var(--mallow)}
+[hidden]{display:none!important}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--mallow);color:var(--cocoa);font-weight:900;padding:.5rem 1rem;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:6}
 .toast.show{opacity:1}
 @media(prefers-reduced-motion:reduce){#cube,.mm{transition:none}html{scroll-behavior:auto}}
@@ -139,7 +140,6 @@ footer b{color:var(--mallow)}
     <div class="sub">Hot chocolate squares, handmade in Stony Plain</div>
     <div class="priceRow"><div class="stamp">$6</div><span>One square makes one big mug. Just add hot milk.</span></div>
   </div>
-  <div class="status" id="status" role="status"><i></i><span id="statusText">Saturdays at the Stony Plain Farmers' Market</span></div>
 </div>
 
 <main>
@@ -217,25 +217,6 @@ footer b{color:var(--mallow)}
     </div>
   </section>
 
-  <section id="where">
-    <div class="wrap">
-      <h2>Find <em>us</em></h2>
-      <ul class="stops" id="stops"></ul>
-      <div class="places">
-        <div class="place">
-          <h3>Stony Plain Farmers' Market</h3>
-          <p>Saturdays, 9 AM to 1 PM<br>Stony Plain Community Centre, 5008 51 Ave</p>
-          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Stony+Plain+Community+Centre+5008+51+Ave+Stony+Plain+AB">Directions</a>
-        </div>
-        <div class="place">
-          <h3>MCHS cafeteria</h3>
-          <p>December 9, 10 and 11, at lunch<br>Stony Plain</p>
-          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=MCHS+Stony+Plain+AB">Directions</a>
-        </div>
-      </div>
-      <p class="small" style="margin-top:1rem">Pay at the booth.</p>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -247,69 +228,19 @@ footer b{color:var(--mallow)}
 </footer>
 
 <nav class="bar" aria-label="Quick actions">
-  <a class="btn" id="buyBtn" href="#where">Get one · $6</a>
-  <a class="btn ghost" id="dirBtn" href="https://www.google.com/maps/search/?api=1&query=Stony+Plain+Community+Centre+5008+51+Ave+Stony+Plain+AB">Directions</a>
+  <a class="btn" id="buyBtn" href="#" hidden>Buy online · $6</a>
+  <a class="btn" id="dirBtn" href="https://www.google.com/maps/search/?api=1&query=Heritage+Park+Pavilion+Stony+Plain+AB">Directions to Heritage Park Pavilion</a>
 </nav>
 <div class="toast" id="toast">Link copied</div>
 
 <script>
 {
-  // Paste your live Stripe Payment Link here. Empty = button scrolls to "Find us".
+  // Paste your live Stripe Payment Link here. Empty = the buy button stays hidden.
   const STRIPE_LINK = "";
-
-  const MARKET = "https://www.google.com/maps/search/?api=1&query=Stony+Plain+Community+Centre+5008+51+Ave+Stony+Plain+AB";
-  const SCHOOL = "https://www.google.com/maps/search/?api=1&query=MCHS+Stony+Plain+AB";
-  const STOPS = [
-    {d:"2026-11-28", s:9,  e:13,   where:"Farmers' Market", t:"Saturday · 9 AM to 1 PM", map:MARKET},
-    {d:"2026-12-05", s:9,  e:13,   where:"Farmers' Market", t:"Saturday · 9 AM to 1 PM", map:MARKET},
-    {d:"2026-12-09", s:11, e:13.5, where:"MCHS cafeteria",  t:"Wednesday · at lunch",    map:SCHOOL, lunch:true},
-    {d:"2026-12-10", s:11, e:13.5, where:"MCHS cafeteria",  t:"Thursday · at lunch",     map:SCHOOL, lunch:true},
-    {d:"2026-12-11", s:11, e:13.5, where:"MCHS cafeteria",  t:"Friday · at lunch",       map:SCHOOL, lunch:true},
-    {d:"2026-12-12", s:9,  e:13,   where:"Farmers' Market", t:"Saturday · 9 AM to 1 PM", map:MARKET},
-    {d:"2026-12-19", s:9,  e:13,   where:"Farmers' Market", t:"Saturday · 9 AM to 1 PM", map:MARKET}
-  ];
-  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
   const $ = id => document.getElementById(id);
 
-  // Current Stony Plain time
-  const now = () => {
-    const p = {};
-    new Intl.DateTimeFormat("en-CA",{timeZone:"America/Edmonton",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false})
-      .formatToParts(new Date()).forEach(x => p[x.type] = x.value);
-    return {d:`${p.year}-${p.month}-${p.day}`, h:(+p.hour % 24) + (+p.minute)/60};
-  };
-
-  const render = () => {
-    const n = now();
-    let next = -1;
-    STOPS.forEach((s,i) => { if (next < 0 && (s.d > n.d || (s.d === n.d && n.h < s.e))) next = i; });
-    $("stops").innerHTML = STOPS.map((s,i) => {
-      const [y,m,d] = s.d.split("-");
-      const cls = i === next ? "next" : (next < 0 || i < next ? "past" : "");
-      const pill = i === next ? '<span class="pill">Next</span>' : "";
-      return `<li class="${cls}"><div class="date"><span class="m">${MON[+m-1]}</span><span class="d">${+d}</span></div><div><b>${s.where}${pill}</b><span class="t">${s.t}</span></div></li>`;
-    }).join("");
-
-    const st = $("status"), tx = $("statusText");
-    st.classList.remove("on");
-    if (next < 0) { tx.textContent = "That's a wrap for 2026. Thanks, Stony Plain."; return; }
-    const s = STOPS[next];
-    $("dirBtn").href = s.map;
-    if (s.d === n.d && n.h >= s.s) {
-      st.classList.add("on");
-      tx.textContent = s.lunch ? "Open now · MCHS cafeteria at lunch" : "Open now · Farmers' Market until 1 PM";
-    } else if (s.d === n.d) {
-      tx.textContent = s.lunch ? "Today at lunch · MCHS cafeteria" : "Today 9 AM to 1 PM · Farmers' Market";
-    } else {
-      const [y,m,d] = s.d.split("-");
-      tx.textContent = `Next: ${s.t.split(" · ")[0]}, ${MON[+m-1]} ${+d} · ${s.where}`;
-    }
-  };
-  render();
-  setInterval(render, 60000);
-
-  if (STRIPE_LINK) { const b = $("buyBtn"); b.href = STRIPE_LINK; b.textContent = "Buy online · $6"; }
+  if (STRIPE_LINK) { const b = $("buyBtn"); b.href = STRIPE_LINK; b.hidden = false; }
 
   // Melt toy + stir timer
   const cube = $("cube"), milk = $("milk"), mms = document.querySelectorAll(".mm"), steps = $("how").children;

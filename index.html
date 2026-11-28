@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mug N Melt</title>
+<meta name="description" content="Homemade hot chocolate squares with marshmallows inside. $6. Made in Stony Plain by Jaxson and Thorin.">
+<meta property="og:title" content="Mug N Melt · Hot chocolate squares">
+<meta property="og:description" content="Drop one in hot milk, stir, done. $6 at the Stony Plain Farmers' Market and MCHS.">
+<meta property="og:image" content="img/squares.jpg">
+<meta name="theme-color" content="#2A140C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800;6..12,900&display=swap">
+<style>
+/* VOICE loud, warm, cheeky: a market-stall treat, not a cafe
+   IDEA the gift tag tied to the bag: punched hole, red string, stamped price
+   PICTURE the real squares on the board, then a mug you can melt one in
+   COLOUR cocoa ground, marshmallow white, candy-cane red stamp
+   TYPE Titan One + Nunito Sans
+   LAYOUT one column on a phone (where customers tap in); photo beside text from 820px */
+:root{color-scheme:dark;--cocoa:#2A140C;--cocoa2:#3A1D12;--cocoa3:#4A2617;--mallow:#FFF7EC;--red:#E8273A;--red2:#B8121F;--muted:#E3CDBB;--line:#5A3324;--milk:#F4E6D4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--cocoa);color:var(--mallow);font:17px/1.55 'Nunito Sans',system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Titan One','Arial Black',sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,7vw,44px);margin-bottom:.9rem}
+h2 em{font-style:normal;color:var(--red)}
+p{margin:0 0 .8rem}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(5vw,16px)}
+section{padding-block:clamp(36px,6vw,64px)}
+.muted{color:var(--muted)}
+.small{font-size:14px;color:var(--muted)}
+
+/* hero */
+.hero{position:relative;background:#1A0B06}
+.hero .ph{width:100%;height:min(62vh,520px);object-fit:cover;object-position:50% 40%}
+.hero .shade{position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to bottom,transparent,var(--cocoa))}
+.tagwrap{position:relative;margin-top:-120px;padding-inline:max(5vw,16px)}
+.tag{position:relative;max-width:520px;margin:0 auto;background:var(--mallow);color:var(--cocoa);border-radius:24px 24px 18px 18px;padding:50px 22px 22px;box-shadow:0 10px 0 #1A0B06;transform:rotate(-1.5deg)}
+.tag::before{content:"";position:absolute;top:16px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--cocoa);box-shadow:inset 0 0 0 4px #D8C3AE}
+.string{position:absolute;top:-40px;left:50%;width:3px;height:62px;margin-left:-1.5px;background:var(--red);border-radius:2px}
+.tag h1{font-size:clamp(46px,13vw,66px);color:var(--red);text-align:center;letter-spacing:-.01em}
+.tag .sub{text-align:center;font-weight:800;margin:.4rem 0 1rem}
+.priceRow{display:flex;justify-content:center;align-items:center;gap:.8rem;flex-wrap:wrap}
+.stamp{font-family:'Titan One',sans-serif;font-size:42px;line-height:1;color:var(--mallow);background:var(--red);padding:.35rem 1rem .4rem;border-radius:14px;transform:rotate(-5deg);white-space:nowrap}
+.priceRow span{font-weight:800;font-size:15px;max-width:13rem;line-height:1.3}
+.status{display:flex;align-items:center;gap:.6rem;justify-content:center;margin:1.1rem auto 0;max-width:520px;background:var(--cocoa2);border:2px solid var(--line);border-radius:999px;padding:.55rem 1rem;font-weight:800;font-size:15px;text-align:center}
+.status i{flex:none;width:11px;height:11px;border-radius:50%;background:#9A7A66}
+.status.on i{background:#4BD37B;box-shadow:0 0 0 4px rgba(75,211,123,.22)}
+
+/* inside */
+.split{display:grid;gap:clamp(20px,4vw,44px);align-items:center}
+@media(min-width:820px){.split{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.split.rev>:first-child{order:2}}
+.photo{border-radius:22px;overflow:hidden;background:var(--cocoa2);box-shadow:0 8px 0 #1A0B06}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo.tall img{aspect-ratio:1/1}
+.photo.wide img{aspect-ratio:16/10}
+.layers{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.55rem}
+.layers li{display:grid;grid-template-columns:44px 1fr;gap:.8rem;align-items:center;background:var(--cocoa2);border-radius:16px;padding:.7rem .9rem}
+.layers svg{width:44px;height:44px}
+.layers b{display:block;font-size:17px}
+.layers span{font-size:15px;color:var(--muted)}
+
+/* melt toy */
+.melt{background:var(--mallow);color:var(--cocoa);border-radius:28px;padding:clamp(18px,4vw,32px);box-shadow:0 10px 0 #1A0B06}
+.melt h2{color:var(--cocoa)}
+.melt h2 em{color:var(--red)}
+.toy{display:grid;gap:20px;align-items:center}
+@media(min-width:720px){.toy{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mugbox{background:#F1E2CF;border-radius:20px;padding:10px}
+.mugbox svg{width:100%;height:auto;display:block;max-height:320px}
+#cube{transition:transform .9s cubic-bezier(.5,0,.75,0),opacity .4s .8s}
+#cube.in{transform:translateY(118px) rotate(30deg);opacity:0}
+.mm{transition:transform 1.4s ease-out,opacity 1s}
+.mm.hide{transform:translateY(26px);opacity:0}
+.stage{font-weight:900;font-size:clamp(22px,5vw,28px);line-height:1.15;margin-bottom:.3rem}
+.how{margin:0 0 1rem;padding:0;list-style:none;display:grid;gap:.3rem}
+.how li{padding-left:1.4rem;position:relative}
+.how li::before{content:"";position:absolute;left:0;top:.5em;width:.7rem;height:.7rem;border-radius:3px;background:var(--cocoa3);transform:rotate(12deg)}
+.how li.done::before{background:var(--red)}
+.how li.done{color:#7A5A48;text-decoration:line-through;text-decoration-thickness:2px}
+.clock{font-family:'Titan One',sans-serif;font-size:48px;line-height:1;font-variant-numeric:tabular-nums;margin:.2rem 0 .8rem}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap}
+button,.btn{font:900 17px 'Nunito Sans',sans-serif;min-height:48px;padding:0 1.3rem;border:0;border-radius:999px;background:var(--red);color:#fff;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button.ghost,.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2.5px currentColor}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--mallow);outline-offset:3px}
+.melt button:focus-visible{outline-color:var(--cocoa)}
+button:active,.btn:active{transform:translateY(1px)}
+
+/* allergen */
+.label{background:var(--cocoa2);border:2px dashed var(--line);border-radius:18px;padding:1.1rem 1.1rem .5rem;margin-top:1.2rem}
+.contains{display:inline-block;background:var(--red);color:#fff;font-weight:900;border-radius:10px;padding:.35rem .75rem;margin-bottom:.7rem}
+.label .k{font-weight:900}
+
+/* where */
+.stops{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.stops li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:1rem;align-items:center;background:var(--cocoa2);border-radius:18px;padding:.85rem 1rem;border:2px solid transparent}
+.stops li.next{border-color:var(--red);background:var(--cocoa3)}
+.stops li.past{opacity:.45}
+.date{font-family:'Titan One',sans-serif;line-height:1;text-align:center;white-space:nowrap}
+.date .m{display:block;font-family:'Nunito Sans',sans-serif;font-weight:900;font-size:13px;color:var(--red)}
+.date .d{font-size:26px}
+.stops b{display:block}
+.stops .t{font-size:15px;color:var(--muted)}
+.pill{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:900;border-radius:999px;padding:.05rem .55rem;margin-left:.3rem;vertical-align:2px}
+.places{display:grid;gap:.6rem;margin-top:1rem}
+@media(min-width:620px){.places{grid-template-columns:1fr 1fr}}
+.place{background:var(--mallow);color:var(--cocoa);border-radius:18px;padding:1rem 1.1rem}
+.place h3{font-size:22px;margin-bottom:.3rem}
+.place p{font-size:15px;margin-bottom:.6rem}
+.place .btn{min-height:44px;font-size:15px}
+
+footer{border-top:2px dashed var(--line);padding:26px 0 30px;font-size:14px;color:var(--muted)}
+footer b{color:var(--mallow)}
+.share{margin-top:.4rem}
+
+/* bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;gap:8px;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom,0px));background:var(--cocoa);border-top:2px solid var(--line)}
+.bar .btn{flex:1;min-height:52px;font-size:17px}
+.bar .ghost{color:var(--mallow)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--mallow);color:var(--cocoa);font-weight:900;padding:.5rem 1rem;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:6}
+.toast.show{opacity:1}
+@media(prefers-reduced-motion:reduce){#cube,.mm{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="ph" src="img/squares.jpg" alt="Fourteen milk chocolate hot chocolate squares lined up on a cutting board" fetchpriority="high">
+  <div class="shade"></div>
+</header>
+
+<div class="tagwrap">
+  <div class="tag">
+    <div class="string" aria-hidden="true"></div>
+    <h1>Mug N Melt</h1>
+    <div class="sub">Hot chocolate squares, handmade in Stony Plain</div>
+    <div class="priceRow"><div class="stamp">$6</div><span>One square makes one big mug. Just add hot milk.</span></div>
+  </div>
+  <div class="status" id="status" role="status"><i></i><span id="statusText">Saturdays at the Stony Plain Farmers' Market</span></div>
+</div>
+
+<main>
+  <section id="inside">
+    <div class="wrap split">
+      <div class="photo tall"><img src="img/inside.jpg" alt="An open mould: chocolate shells filled with cocoa mix and mini marshmallows before sealing" loading="lazy"></div>
+      <div>
+        <h2>What's <em>inside</em></h2>
+        <p>Every square is built by hand in a mould, then sealed with more chocolate. It looks like a plain chocolate block until it hits the milk.</p>
+        <ul class="layers">
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="8" width="32" height="30" rx="6" fill="#6B3A22"/><rect x="11" y="13" width="22" height="20" rx="3" fill="none" stroke="#8C5434" stroke-width="3"/></svg><div><b>Milk chocolate shell</b><span>Melts first and makes it rich.</span></div></li>
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 34c4-10 28-10 32 0z" fill="#C49A86"/><g fill="#A87A64"><circle cx="15" cy="29" r="1.6"/><circle cx="22" cy="27" r="1.6"/><circle cx="29" cy="30" r="1.6"/></g></svg><div><b>Hot chocolate mix</b><span>Packed in the middle for the cocoa flavour.</span></div></li>
+          <li><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="#FFF7EC" stroke="#D8C3AE" stroke-width="2"><rect x="6" y="20" width="14" height="12" rx="5" transform="rotate(-10 13 26)"/><rect x="22" y="14" width="14" height="12" rx="5" transform="rotate(12 29 20)"/><rect x="20" y="26" width="14" height="12" rx="5"/></g></svg><div><b>Mini marshmallows</b><span>Hidden inside. They float up as it melts.</span></div></li>
+        </ul>
+        <div class="label">
+          <div class="contains">Contains: milk, soy</div>
+          <p><span class="k">Milk chocolate chips</span> (sugar, milk ingredients, cocoa butter, unsweetened chocolate, soy lecithin, natural flavour), <span class="k">hot chocolate mix</span>, <span class="k">mini marshmallows</span>.</p>
+          <p class="small">The full ingredient list is on every bag. Ask us at the booth if you have an allergy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="melt">
+    <div class="wrap">
+      <div class="melt">
+        <h2>Try the <em>melt</em></h2>
+        <div class="toy">
+          <div class="mugbox">
+            <svg viewBox="0 0 320 260" role="img" aria-label="A mug of milk. The square drops in, the milk turns to hot chocolate and marshmallows float up.">
+              <g fill="none" stroke="#C9A98F" stroke-width="6" stroke-linecap="round" id="steam" opacity=".9">
+                <path d="M120 78c-10-12 10-20 0-34"/><path d="M156 74c-10-12 10-20 0-34"/><path d="M192 78c-10-12 10-20 0-34"/>
+              </g>
+              <g id="cube" transform-origin="160 60"><rect x="138" y="20" width="44" height="44" rx="7" fill="#5A2E1A"/><rect x="144" y="26" width="32" height="32" rx="3" fill="none" stroke="#7A4428" stroke-width="3"/></g>
+              <ellipse cx="160" cy="244" rx="112" ry="11" fill="#E3CDB6"/>
+              <path d="M236 122c34 0 40 54 4 62" fill="none" stroke="#E8273A" stroke-width="18" stroke-linecap="round"/>
+              <path d="M76 98h168l-14 118a20 20 0 0 1-20 18H110a20 20 0 0 1-20-18z" fill="#E8273A"/>
+              <path d="M90 104h20l-12 124a20 20 0 0 1-8-12z" fill="#FF5A68" opacity=".55"/>
+              <ellipse cx="160" cy="100" rx="86" ry="14" fill="#B8121F"/>
+              <ellipse cx="160" cy="102" rx="76" ry="10" id="milk" fill="#F4E6D4"/>
+              <g fill="#FFF7EC" stroke="#E3CDB6" stroke-width="2">
+                <rect class="mm hide" x="118" y="92" width="18" height="14" rx="5" transform="rotate(-12 127 99)"/>
+                <rect class="mm hide" x="148" y="90" width="18" height="14" rx="5" transform="rotate(8 157 97)"/>
+                <rect class="mm hide" x="178" y="93" width="18" height="14" rx="5" transform="rotate(-6 187 100)"/>
+              </g>
+            </svg>
+          </div>
+          <div>
+            <div class="stage" id="stage">Heat a mug of milk until it steams.</div>
+            <ul class="how" id="how">
+              <li>Heat the milk. Don't let it boil.</li>
+              <li>Drop the whole square in.</li>
+              <li>Stir for a full minute until it's smooth.</li>
+            </ul>
+            <div class="clock" id="clock">1:00</div>
+            <div class="btns">
+              <button type="button" id="go">Drop it in</button>
+              <button type="button" class="ghost" id="reset">Reset</button>
+            </div>
+            <p class="small" style="color:#7A5A48;margin-top:.8rem">Save this page and use the timer at home.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bags">
+    <div class="wrap split rev">
+      <div class="photo wide"><img src="img/bagged.jpg" alt="A bin full of hot chocolate squares sealed in candy-cane and snowflake holiday bags" loading="lazy"></div>
+      <div>
+        <h2>Bagged and <em>gift-ready</em></h2>
+        <p>Each square comes sealed in a holiday bag with a label, so it's ready for a stocking or a teacher gift.</p>
+        <p class="muted">We make them in small batches, so when they're gone for the day, they're gone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="where">
+    <div class="wrap">
+      <h2>Find <em>us</em></h2>
+      <ul class="stops" id="stops"></ul>
+      <div class="places">
+        <div class="place">
+          <h3>Stony Plain Farmers' Market</h3>
+          <p>Saturdays, 9 AM to 1 PM<br>Stony Plain Community Centre, 5008 51 Ave</p>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Stony+Plain+Community+Centre+5008+51+Ave+Stony+Plain+AB">Directions</a>
+        </div>
+        <div class="place">
+          <h3>MCHS cafeteria</h3>
+          <p>December 9, 10 and 11, at lunch<br>Stony Plain</p>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=MCHS+Stony+Plain+AB">Directions</a>
+        </div>
+      </div>
+      <p class="small" style="margin-top:1rem">Pay at the booth.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Made by hand by <b>Jaxson and Thorin</b> in Stony Plain, Alberta.</p>
+    <p>Prepared in a home kitchen that is not subject to inspection. Not for resale.</p>
+    <button type="button" class="ghost share" id="share" style="color:var(--mallow)">Copy link to send a friend</button>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="Quick actions">
+  <a class="btn" id="buyBtn" href="#where">Get one · $6</a>
+  <a class="btn ghost" id="dirBtn" href="https://www.google.com/maps/search/?api=1&query=Stony+Plain+Community+Centre+5008+51+Ave+Stony+Plain+AB">Directions</a>
+</nav>
+<div class="toast" id="toast">Link copied</div>
+
+<script>
+{
+  // Paste your live Stripe Payment Link here. Empty = button scrolls to "Find us".
+  const STRIPE_LINK = "";
+
+  const MARKET = "https://www.google.com/maps/search/?api=1&query=Stony+Plain+Community+Centre+5008+51+Ave+Stony+Plain+AB";
+  const SCHOOL = "https://www.google.com/maps/search/?api=1&query=MCHS+Stony+Plain+AB";
+  const STOPS = [
+    {d:"2026-11-28", s:9,  e:13,   where:"Farmers' Market", t:"Saturday · 9 AM to 1 PM", map:MARKET},
+    {d:"2026-12-05", s:9,  e:13,   where:"Farmers' Market", t:"Saturday · 9 AM to 1 PM", map:MARKET},
+    {d:"2026-12-09", s:11, e:13.5, where:"MCHS cafeteria",  t:"Wednesday · at lunch",    map:SCHOOL, lunch:true},
+    {d:"2026-12-10", s:11, e:13.5, where:"MCHS cafeteria",  t:"Thursday · at lunch",     map:SCHOOL, lunch:true},
+    {d:"2026-12-11", s:11, e:13.5, where:"MCHS cafeteria",  t:"Friday · at lunch",       map:SCHOOL, lunch:true},
+    {d:"2026-12-12", s:9,  e:13,   where:"Farmers' Market", t:"Saturday · 9 AM to 1 PM", map:MARKET},
+    {d:"2026-12-19", s:9,  e:13,   where:"Farmers' Market", t:"Saturday · 9 AM to 1 PM", map:MARKET}
+  ];
+  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+  const $ = id => document.getElementById(id);
+
+  // Current Stony Plain time
+  const now = () => {
+    const p = {};
+    new Intl.DateTimeFormat("en-CA",{timeZone:"America/Edmonton",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false})
+      .formatToParts(new Date()).forEach(x => p[x.type] = x.value);
+    return {d:`${p.year}-${p.month}-${p.day}`, h:(+p.hour % 24) + (+p.minute)/60};
+  };
+
+  const render = () => {
+    const n = now();
+    let next = -1;
+    STOPS.forEach((s,i) => { if (next < 0 && (s.d > n.d || (s.d === n.d && n.h < s.e))) next = i; });
+    $("stops").innerHTML = STOPS.map((s,i) => {
+      const [y,m,d] = s.d.split("-");
+      const cls = i === next ? "next" : (next < 0 || i < next ? "past" : "");
+      const pill = i === next ? '<span class="pill">Next</span>' : "";
+      return `<li class="${cls}"><div class="date"><span class="m">${MON[+m-1]}</span><span class="d">${+d}</span></div><div><b>${s.where}${pill}</b><span class="t">${s.t}</span></div></li>`;
+    }).join("");
+
+    const st = $("status"), tx = $("statusText");
+    st.classList.remove("on");
+    if (next < 0) { tx.textContent = "That's a wrap for 2026. Thanks, Stony Plain."; return; }
+    const s = STOPS[next];
+    $("dirBtn").href = s.map;
+    if (s.d === n.d && n.h >= s.s) {
+      st.classList.add("on");
+      tx.textContent = s.lunch ? "Open now · MCHS cafeteria at lunch" : "Open now · Farmers' Market until 1 PM";
+    } else if (s.d === n.d) {
+      tx.textContent = s.lunch ? "Today at lunch · MCHS cafeteria" : "Today 9 AM to 1 PM · Farmers' Market";
+    } else {
+      const [y,m,d] = s.d.split("-");
+      tx.textContent = `Next: ${s.t.split(" · ")[0]}, ${MON[+m-1]} ${+d} · ${s.where}`;
+    }
+  };
+  render();
+  setInterval(render, 60000);
+
+  if (STRIPE_LINK) { const b = $("buyBtn"); b.href = STRIPE_LINK; b.textContent = "Buy online · $6"; }
+
+  // Melt toy + stir timer
+  const cube = $("cube"), milk = $("milk"), mms = document.querySelectorAll(".mm"), steps = $("how").children;
+  const clock = $("clock"), stage = $("stage"), go = $("go");
+  const A = [244,230,212], B = [122,68,40];
+  let left = 60, iv = null, dropped = false;
+  const show = () => { clock.textContent = Math.floor(left/60) + ":" + String(left%60).padStart(2,"0"); };
+  const tint = p => { milk.setAttribute("fill", "rgb(" + A.map((a,i) => Math.round(a + (B[i]-a)*p)).join(",") + ")"); };
+  const stop = () => { clearInterval(iv); iv = null; };
+  const reset = () => {
+    stop(); dropped = false; left = 60; show(); tint(0);
+    cube.classList.remove("in"); mms.forEach(m => m.classList.add("hide"));
+    [...steps].forEach(li => li.classList.remove("done"));
+    stage.textContent = "Heat a mug of milk until it steams."; go.textContent = "Drop it in";
+  };
+  go.addEventListener("click", () => {
+    if (!dropped) {
+      dropped = true; cube.classList.add("in");
+      steps[0].classList.add("done"); steps[1].classList.add("done");
+      stage.textContent = "Now stir. Keep going…"; go.textContent = "Pause";
+      iv = setInterval(() => {
+        left--; show(); tint(Math.min(1,(60-left)/45));
+        if (left === 40) mms.forEach(m => m.classList.remove("hide"));
+        if (left <= 0) { stop(); steps[2].classList.add("done"); stage.textContent = "Done. Enjoy it hot."; go.textContent = "Make another"; dropped = "done"; }
+      }, 1000);
+      return;
+    }
+    if (dropped === "done") { reset(); return; }
+    if (iv) { stop(); go.textContent = "Keep stirring"; }
+    else { go.textContent = "Pause"; iv = setInterval(() => {
+      left--; show(); tint(Math.min(1,(60-left)/45));
+      if (left === 40) mms.forEach(m => m.classList.remove("hide"));
+      if (left <= 0) { stop(); steps[2].classList.add("done"); stage.textContent = "Done. Enjoy it hot."; go.textContent = "Make another"; dropped = "done"; }
+    }, 1000); }
+  });
+  $("reset").addEventListener("click", reset);
+
+  // Share
+  $("share").addEventListener("click", async () => {
+    const url = location.href.split("#")[0];
+    try { await navigator.clipboard.writeText(url); const t = $("toast"); t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1600); }
+    catch (e) { $("share").textContent = url; }
+  });
+}
+</script>
+</body>
+</html>
